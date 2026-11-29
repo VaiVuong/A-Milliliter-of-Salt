@@ -6,19 +6,26 @@ using static UnityEditor.PlayerSettings;
 public class FollowMouseOnClick : MonoBehaviour
 {
     public const float objectToHandDepth = 1;
-    private void Update()
+    private Collider targetCollider;
+    private Vector2 mousePos;
+
+    void Start()
     {
-        /*
-        Vector3 mousePos = Mouse.current.position.ReadValue();
-        if (Mouse.current.leftButton.isPressed && EventSystem.current.IsPointerOverGameObject())
+        targetCollider = GetComponent<Collider>();
+    }
+
+    void Update()
+    {
+        mousePos = Mouse.current.position.ReadValue();
+        Ray ray = Camera.main.ScreenPointToRay(mousePos);
+        
+        if (Physics.Raycast(ray, out RaycastHit hit, 100f) && hit.collider == targetCollider)
         {
-            mousePos.z = FollowMouse.handDepth + objectToHandDepth;
-            transform.position = Camera.main.ScreenToWorldPoint(mousePos);
+            Debug.Log("Mouse is over the object");
         }
-        */
-        if (EventSystem.current.IsPointerOverGameObject())
+        else
         {
-            Debug.Log("Pointer over GameObject");
+            Debug.Log("Mouse is not over the object");
         }
     }
 }

@@ -8,6 +8,7 @@ public class FollowMouse : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // Reference: https://www.youtube.com/watch?v=5OfQFjxhY8I
         Vector3 pos = Mouse.current.position.ReadValue();
         pos.z = handDepth;
         transform.position = Camera.main.ScreenToWorldPoint(pos);
