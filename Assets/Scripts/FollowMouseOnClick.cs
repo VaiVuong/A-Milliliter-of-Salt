@@ -9,6 +9,8 @@ public class FollowMouseOnClick : MonoBehaviour
     private Collider targetCollider;
     private Vector3 mousePos;
     private Ray ray;
+    private bool dragging = false;
+
 
     void Start()
     {
@@ -24,6 +26,19 @@ public class FollowMouseOnClick : MonoBehaviour
             && hit.collider == targetCollider)
         {
             Debug.Log("Mouse is over the object and click: yes");
+            dragging = true;
         }
+        // End drag
+        if (Mouse.current.leftButton.wasReleasedThisFrame)
+        {
+            dragging = false;
+        }
+
+        if (dragging)
+        {
+            mousePos.z = FollowMouse.handDepth + objectToHandDepth;
+            transform.position = Camera.main.ScreenToWorldPoint(mousePos);
+        }
+        
     }
 }

@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class FollowMouse : MonoBehaviour
 {
-    public const float handDepth = 4f;
+    public const float handDepth = 1f;
 
     // Update is called once per frame
     void Update()
