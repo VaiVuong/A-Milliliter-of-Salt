@@ -269,6 +269,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8510e443b6b544428ab843c554a25b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  menuCanvas: {fileID: 0}
+  duration: 0
 --- !u!1 &1289987691
 GameObject:
   m_ObjectHideFlags: 0
@@ -462,7 +464,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 26925761465716171, guid: 6985349b76e5d154591f9f331cf38152, type: 3}
+  m_Sprite: {fileID: 26925761465716171, guid: 17d1d2ba59c3b6f4d80ccc03eef95922, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

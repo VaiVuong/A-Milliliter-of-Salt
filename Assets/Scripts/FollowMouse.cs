@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class FollowMouse : MonoBehaviour
 {
     public const float handDepth = 0.5f;
-    private Vector3 mouseHandOffset = new Vector3(-0.03f, 0.13f, 0f);
+    private Vector3 mouseHandOffset = new Vector3(0f, 0f, 0f);
 
 
     // Update is called once per frame
