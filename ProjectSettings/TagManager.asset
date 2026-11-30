@@ -4,6 +4,8 @@
 TagManager:
   serializedVersion: 3
   tags: []
+  tags:
+  - Ground
   layers:
   - Default
   - TransparentFX
