@@ -5,13 +5,13 @@ using static UnityEditor.PlayerSettings;
 
 public class FollowMouseOnClick : MonoBehaviour
 {
-    public const float objectToHandDepth = 1;
+    public const float objectToHandDepth = 0.1f;
     private Collider targetCollider;
     private Vector3 mousePos;
     private Ray ray;
     private bool dragging = false;
-
-
+    private LayerMask mask = LayerMask.GetMask("Hand");
+    
     void Start()
     {
         targetCollider = GetComponent<Collider>();
@@ -21,8 +21,9 @@ public class FollowMouseOnClick : MonoBehaviour
     {
         mousePos = Mouse.current.position.ReadValue();
         ray = Camera.main.ScreenPointToRay(mousePos);
-
-        if (Mouse.current.leftButton.wasPressedThisFrame && Physics.Raycast(ray, out RaycastHit hit, 100f)
+        //Detect click on asset
+        if (Mouse.current.leftButton.wasPressedThisFrame 
+            && Physics.Raycast(ray, out RaycastHit hit, 100f, ~mask) 
             && hit.collider == targetCollider)
         {
             Debug.Log("Mouse is over the object and click: yes");
@@ -33,7 +34,7 @@ public class FollowMouseOnClick : MonoBehaviour
         {
             dragging = false;
         }
-
+        //Follow mouse
         if (dragging)
         {
             mousePos.z = FollowMouse.handDepth + objectToHandDepth;
