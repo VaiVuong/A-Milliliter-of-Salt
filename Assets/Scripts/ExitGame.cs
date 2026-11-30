@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class ExitGame : MonoBehaviour
 {
-    private void Start()
+    public void doExitGame()
     {
         Application.Quit();
     }
